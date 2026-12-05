@@ -127,3 +127,59 @@
     box-shadow: 2px 2px 0 0 #cfdcf5;
   }
 }
+
+/*
+ * Companion showcase animations — mirrors the app's AnimatedSprite
+ * (gentle float loop) and PixelParticles (burst of tiny pixel squares).
+ */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes kodumi-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+.kodumi-float {
+  animation: kodumi-float 1150ms ease-in-out infinite alternate;
+}
+
+@keyframes kodumi-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(var(--pr)) scale(1.15);
+    opacity: 0;
+  }
+}
+.kodumi-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 2px;
+  animation: kodumi-pop 680ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kodumi-float {
+    animation: none;
+  }
+  .kodumi-particle {
+    animation-duration: 1ms;
+    opacity: 0;
+  }
+}

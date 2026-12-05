@@ -1,17 +1,10 @@
 import Image from "next/image";
-import {
-  BookOpen,
-  Download,
-  Github,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Trophy,
-  WifiOff,
-} from "lucide-react";
+import { BookOpen, Download, Sparkles, Trophy, WifiOff } from "lucide-react";
+
+import { CompanionShowcase } from "@/components/companion-showcase";
 
 /**
- * Kodumi landing page — single route, zero client-side JavaScript.
+ * Kodumi landing page.
  *
  * The Download button links to the internal `/api/download` route, which
  * redirects server-side to the official release asset. The real APK URL
@@ -22,7 +15,6 @@ import {
 const REPO_URL = "https://github.com/Carl-YingYang/Kodumi";
 const RELEASES_URL = `${REPO_URL}/releases`;
 const DOWNLOAD_URL = "/api/download";
-const VERSION = "1.0.0";
 
 const STATS = [
   { value: "15", label: "Lessons" },
@@ -60,7 +52,7 @@ const FEATURES = [
 const STEPS = [
   {
     title: "Download the APK",
-    body: `Tap the download button to grab Kodumi-v${VERSION}.apk straight from the official GitHub release.`,
+    body: "Tap the download button to grab the Kodumi installer straight from the official GitHub release.",
   },
   {
     title: "Allow the install",
@@ -77,7 +69,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       {/* Header */}
       <header className="border-b-[2.5px] border-navy bg-white">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex w-full max-w-5xl items-center px-4 py-3.5 sm:px-6">
           <a
             href="/"
             className="flex items-center gap-3"
@@ -94,16 +86,6 @@ export default function Home() {
               Kodumi
             </span>
           </a>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="neo-btn inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-navy hover:bg-sky"
-            aria-label="View Kodumi source code on GitHub"
-          >
-            <Github className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Source</span>
-          </a>
         </div>
       </header>
 
@@ -114,23 +96,9 @@ export default function Home() {
           aria-labelledby="hero-heading"
         >
           <div>
-            <div className="flex flex-wrap gap-2">
-              <span className="neo-chip inline-flex items-center bg-white px-3 py-1 font-mono text-xs font-bold text-navy">
-                v{VERSION}
-              </span>
-              <span className="neo-chip inline-flex items-center gap-1.5 bg-mint px-3 py-1 text-xs font-bold text-navy">
-                <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                Android
-              </span>
-              <span className="neo-chip inline-flex items-center gap-1.5 bg-sky px-3 py-1 text-xs font-bold text-navy">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                100% offline
-              </span>
-            </div>
-
             <h1
               id="hero-heading"
-              className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-navy sm:text-5xl"
+              className="text-4xl font-extrabold leading-[1.15] tracking-tight text-navy sm:text-5xl"
             >
               Learn Python offline —{" "}
               <span className="text-brand">like a game.</span>
@@ -142,7 +110,7 @@ export default function Home() {
               exams and XP — with no accounts and no network access.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8">
               <a
                 href={DOWNLOAD_URL}
                 className="neo-btn neo-btn-primary inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-extrabold"
@@ -150,22 +118,9 @@ export default function Home() {
                 <Download className="h-5 w-5" aria-hidden="true" />
                 Download APK
               </a>
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-btn inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-base font-bold text-navy hover:bg-sky"
-              >
-                <Github className="h-5 w-5" aria-hidden="true" />
-                View source
-              </a>
             </div>
-            <p className="mt-4 font-mono text-xs text-faint">
-              Official build v{VERSION} • served from the official GitHub
-              release
-            </p>
 
-            <dl className="mt-8 grid max-w-md grid-cols-3 gap-3">
+            <dl className="mt-9 grid max-w-md grid-cols-3 gap-3">
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
@@ -182,24 +137,8 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="mx-auto w-full max-w-sm">
-            <div className="neo-card overflow-hidden">
-              <div className="border-b-[2.5px] border-navy bg-lavender px-5 py-3">
-                <p className="text-sm font-extrabold text-navy">
-                  Meet your companions
-                </p>
-              </div>
-              <div className="p-5">
-                <Image
-                  src="/kodumi/companions.png"
-                  alt="The five original Kodumi pixel-art companions"
-                  width={808}
-                  height={1008}
-                  priority
-                  className="mx-auto h-auto w-full"
-                />
-              </div>
-            </div>
+          <div className="mx-auto w-full max-w-md">
+            <CompanionShowcase />
           </div>
         </section>
 
@@ -294,9 +233,6 @@ export default function Home() {
                 Download Kodumi — it&apos;s free
               </a>
             </div>
-            <p className="mt-4 font-mono text-xs text-muted-strong">
-              Kodumi-v{VERSION}.apk • from the official GitHub release
-            </p>
           </div>
         </section>
       </main>
@@ -313,12 +249,7 @@ export default function Home() {
               className="rounded-lg border-2 border-navy"
               aria-hidden="true"
             />
-            <span className="text-sm font-bold text-navy">
-              Kodumi
-            </span>
-            <span className="font-mono text-xs text-faint">
-              v{VERSION}
-            </span>
+            <span className="text-sm font-bold text-navy">Kodumi</span>
           </div>
           <nav
             className="flex items-center gap-5"
