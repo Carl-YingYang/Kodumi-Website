@@ -95,7 +95,7 @@ export default function Home() {
           className="grid items-center gap-10 py-12 md:grid-cols-2 md:py-16"
           aria-labelledby="hero-heading"
         >
-          <div>
+          <div className="min-w-0">
             <h1
               id="hero-heading"
               className="text-4xl font-extrabold leading-[1.15] tracking-tight text-navy sm:text-5xl"
@@ -137,7 +137,7 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="mx-auto w-full max-w-md">
+          <div className="mx-auto w-full min-w-0 max-w-md">
             <CompanionShowcase />
           </div>
         </section>
@@ -227,7 +227,7 @@ export default function Home() {
             <div className="mt-7 flex justify-center">
               <a
                 href={DOWNLOAD_URL}
-                className="neo-btn neo-btn-primary inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-lg font-extrabold"
+                className="neo-btn neo-btn-primary inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-base font-extrabold sm:px-8 sm:py-4 sm:text-lg"
               >
                 <Download className="h-5 w-5" aria-hidden="true" />
                 Download Kodumi — it&apos;s free
